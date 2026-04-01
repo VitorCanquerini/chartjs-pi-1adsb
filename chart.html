@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gráficos</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+      .graficos {
+        display: flex;
+        gap: 40px;
+        width: 80%;
+      }
+
+      canvas {
+        width: 3000px;
+        height: 200px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="graficos">
+      <canvas id="graficoLinha"></canvas>
+      <canvas id="graficoBarra"></canvas>
+    </div>
+
+    <script>
+      const labelsLinha = [
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+      ];
+      const labelsBarra = [
+        "Janeiro",
+        "fevereiro",
+        "Março",
+        "Abril",
+        "Maio",
+        "Junho",
+      ];
+
+      new Chart(document.getElementById("graficoLinha"), {
+        type: "line",
+        data: {
+          labels: labelsLinha,
+          datasets: [
+            {
+              label: "Temperatura",
+              data: [30, 29, 28, 25, 22, 23],
+              borderColor: "#fc6686",
+              borderWidth: 4,
+            },
+            {
+              label: "Umidade",
+              data: [80, 82, 80, 85, 80, 83],
+              borderColor: "#3aa2ea",
+              borderWidth: 4,
+            },
+          ],
+        },
+        options: {
+          responsive: false,
+        },
+      });
+
+      new Chart(document.getElementById("graficoBarra"), {
+        type: "bar",
+        data: {
+          labels: labelsBarra,
+          datasets: [
+            {
+              label: "Temperatura Média",
+              data: [22, 24, 27, 23, 20, 18],
+              backgroundColor: "#fc6686",
+            },
+            {
+              label: "Umidade Média",
+              data: [90, 89, 93, 87, 88, 82],
+              backgroundColor: "#3aa2ea",
+            },
+          ],
+        },
+        options: {
+          responsive: false,
+        },
+      });
+    </script>
+  </body>
+</html>
